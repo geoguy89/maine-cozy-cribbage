@@ -138,10 +138,10 @@ object Narrator {
 
     private fun plural(c: Card) = when (c.rank) { 1 -> "Aces"; 11 -> "Jacks"; 12 -> "Queens"; 13 -> "Kings"; 6 -> "sixes"; else -> c.rankName.lowercase() + "s" }
 
-    fun discard(six: List<Card>, thrown: List<Card>, ownCrib: Boolean): Note {
-        val r = Coach.reviewDiscard(six, thrown, ownCrib)
-        return Note("Your discard", r.why, thrown)
-    }
+    fun discard(six: List<Card>, thrown: List<Card>, ownCrib: Boolean): Note = discard(Coach.reviewDiscard(six, thrown, ownCrib))
+
+    /** The note for a discard already reviewed (the review weighs all 15 throws, so it's worked out once). */
+    fun discard(review: Tip): Note = Note("Your discard", review.why, review.cards)
 
     // ---- the show ---------------------------------------------------------------------------------------------------
 

@@ -157,7 +157,7 @@ fun ScoringGuide() {
     ScoreEntry("7H 7S 7D 7C", "Double pair royal", "12", "All four of a kind.")
     ScoreEntry("4H 6S 5D", "Run", "1 each", "The last three or more cards laid make a sequence, in any order (4, 6, 5 = 4-5-6). One point per card.")
     ScoreEntry("", "Go", "1", "When nobody can lay a card without passing 31, the player who laid the last card scores 1.")
-    ScoreEntry("", "Last card", "1", "Whoever lays the very last card of the hand scores 1.")
+    ScoreEntry("", "Last card", "1", "Whoever lays the very last card of the hand scores 1. (If it makes exactly 31, it scores the 2 for thirty-one instead.)")
     ScoreHeading("When the hands are counted (the show)")
     Hand("Each hand is counted with the starter card as a fifth card. The non-dealer counts first, then the dealer's hand, then the dealer's crib.", size = 14.sp)
     ScoreEntry("5H JS", "Fifteen", "2 each", "Every different combination of cards adding to 15 scores 2. Three or more cards can make 15 too (4 + 5 + 6).")

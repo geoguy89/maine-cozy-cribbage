@@ -130,7 +130,43 @@ object Scoring {
         return HandScore(items)
     }
 
-    fun total(hand: List<Card>, starter: Card?, crib: Boolean = false): Int = score(hand, starter, crib).total
+    /**
+     * The same total as [score], without building the list of combinations: the AI and the helper count thousands of
+     * trial hands for every discard, so this one works on plain numbers.
+     */
+    fun total(hand: List<Card>, starter: Card?, crib: Boolean = false): Int {
+        val n = hand.size + if (starter != null) 1 else 0
+        val values = IntArray(n)
+        val rankCount = IntArray(15)
+        for (i in hand.indices) { values[i] = hand[i].value; rankCount[hand[i].rank]++ }
+        if (starter != null) { values[n - 1] = starter.value; rankCount[starter.rank]++ }
+        var points = 0
+        // Fifteens: every subset adding to 15.
+        for (mask in 1 until (1 shl n)) {
+            var sum = 0
+            var m = mask
+            var i = 0
+            while (m != 0) { if (m and 1 != 0) sum += values[i]; m = m shr 1; i++ }
+            if (sum == 15) points += 2
+        }
+        // Pairs: n of a rank make n(n-1)/2 pairs at 2 each.
+        for (r in 1..13) points += pairPoints(rankCount[r])
+        // Runs: the longest stretch of consecutive ranks (3+), counted once for every way to pick one card per rank.
+        var best = 0
+        var bestWays = 0
+        var r = 1
+        while (r <= 13) {
+            if (rankCount[r] == 0) { r++; continue }
+            var len = 0
+            var ways = 1
+            while (r <= 13 && rankCount[r] > 0) { len++; ways *= rankCount[r]; r++ }
+            if (len >= 3 && len > best) { best = len; bestWays = ways }
+        }
+        points += best * bestWays
+        flush(hand, starter, crib)?.let { points += it.size }
+        if (nobs(hand, starter) != null) points += 1
+        return points
+    }
 
     /**
      * Points for the card just laid in pegging. [pile] is every card since the count last reset, the newest last;

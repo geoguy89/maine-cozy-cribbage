@@ -64,7 +64,7 @@ object Lessons {
             Step.Read("More than two cards", "Three or more cards can make fifteen too: 4 + 5 + 6.", c("4C 5D 6S"), groups = listOf(c("4C 5D 6S"))),
             Step.Find("Find the fifteens", "Tap the cards that make each fifteen (starter included). There are four.", c("5H 10S JD QC"), s("KC"), ScoreKind.FIFTEEN),
             Step.Find("Trickier", "Find every fifteen in this hand and starter. Look for the three-card ones.", c("7H 8S 3D 5C"), s("2H"), ScoreKind.FIFTEEN),
-            Step.Count("Count it", "How many points do the fifteens make here? (Two for each.)", c("6H 9S 6D 9C"), s("KH")),
+            Step.Count("Count it", "How many points do the fifteens make here? (Two for each.)", c("7S 8D 3H 5C"), s("KH")),
         )),
         Lesson("pairs", "Pairs", "Two of a kind is two points. Three of a kind is six.", listOf(
             Step.Read("A pair", "Two cards of the same rank are a pair: 2 points. A King and a Queen are not a pair, even though both count ten.", c("8H 8S"), groups = listOf(c("8H 8S"))),

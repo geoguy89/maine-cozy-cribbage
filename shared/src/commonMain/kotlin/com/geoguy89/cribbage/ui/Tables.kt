@@ -228,9 +228,10 @@ class LocalTable(
         selected = emptySet()
         val six = state.hands[me]
         val ownCrib = state.dealer == me
-        narrate(listOf(Narrator.discard(six, cards, ownCrib)))
+        val r = Coach.reviewDiscard(six, cards, ownCrib)
+        narrate(listOf(Narrator.discard(r)))
         update(Rules.discard(state, me, cards))
-        review = Coach.reviewDiscard(six, cards, ownCrib)
+        review = r
     }
 
     override fun play(card: Card) {
